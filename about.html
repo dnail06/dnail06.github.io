@@ -249,6 +249,13 @@ footer .copy{font-size:11px;margin-top:16px;color:rgba(243,238,230,.32)}
 .licbox span{display:block}
 .closing{font-family:var(--serif);text-align:center;font-size:17px;letter-spacing:.1em;line-height:1.8;max-width:840px;margin:0 auto 34px;color:var(--ink)}
 .closing::before{content:"";display:block;width:40px;height:1px;background:var(--bronze);margin:0 auto 18px}
+.cbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:50px;padding:10px 14px;border:1px solid var(--bronze);background:var(--paper);color:var(--ink);font-size:15px;font-weight:600;letter-spacing:.08em;transition:background .15s,color .15s}
+.cbtn svg{width:16px;height:16px;flex:none;color:var(--bronze);transition:transform .2s}
+.cbtn:hover{background:var(--ink);color:var(--champ)}
+.cbtn:hover svg{transform:translateX(3px);color:var(--bronze)}
+.cbtn:active{transform:scale(.98)}
+.cbtn:last-child:nth-child(odd){grid-column:1/-1}
 @media (min-width:640px){
   .svc{grid-template-columns:repeat(3,1fr)}
   .svc .item{border-bottom:0;border-right:1px solid var(--hair)}
@@ -365,13 +372,14 @@ footer .copy{font-size:11px;margin-top:16px;color:rgba(243,238,230,.32)}
         <span class="chip">新竹縣</span>
       </div>
       <p class="note">也歡迎與我討論竹科周邊與大新竹地區的買賣需求。</p>
-      <div class="sub-h">熟悉的社區</div>
-      <div class="chips">
-        <span class="chip">亞哥靜界</span>
-        <span class="chip">美麗華新東京</span>
-        <span class="chip">Q-est</span>
-        <span class="chip">東方明珠</span>
-        <span class="chip">夢想市</span>
+      <div class="sub-h" id="communities">熟悉的社區</div>
+      <p class="note" style="margin-top:0;margin-bottom:14px">點一下社區名稱，先看社區介紹、照片與近期行情。</p>
+      <div class="cbtns">
+        <a class="cbtn" href="communities.html#yage-jingjie"><span>亞哥靜界</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="cbtn" href="communities.html#meilihua-xintokyo"><span>美麗華新東京</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="cbtn" href="communities.html#qest"><span>Q-est</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="cbtn" href="communities.html#dongfang-mingzhu"><span>東方明珠</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="cbtn" href="communities.html#mengxiangshi"><span>夢想市</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </section>
