@@ -1,6 +1,6 @@
-/* daiyi-pwa-v8 — network-first for HTML/JSON, cache fallback offline.
+/* daiyi-pwa-v9 — network-first for HTML/JSON, cache fallback offline.
    Does not intercept non-GET or cross-origin requests (FormSubmit POSTs must pass through). */
-const CACHE = 'daiyi-pwa-v8';
+const CACHE = 'daiyi-pwa-v9';
 const PRECACHE = [
   '/',
   '/index.html',
