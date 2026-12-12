@@ -51,33 +51,50 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="戴毅房屋">
 <style>
-body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#f5f6f8;margin:0;padding:20px;color:#222}
+:root{--navy:#0f1f3d;--navy2:#162c55;--gold:#c9a24b;--gold2:#e6c878;--cream:#f3eee6;--paper:#fbf8f1;--ink:#1c2433;--muted:#6b7385;--hair:#e3dac7}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--cream);margin:0;padding:28px 20px 84px;color:var(--ink);-webkit-font-smoothing:antialiased}
 .wrap{max-width:640px;margin:auto}
-h1{font-size:24px;margin:0 0 4px}p.sub{color:#666;margin:0 0 20px}
-.card{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.back{display:inline-block;margin-bottom:14px;font-size:14px;color:#a07c3f;text-decoration:none;font-weight:600}
+h1{font-family:"Noto Serif TC","Noto Serif CJK TC","Songti TC",serif;font-size:28px;letter-spacing:.08em;color:var(--navy);margin:0 0 6px}
+h1::after{content:"";display:block;width:36px;height:2px;background:var(--gold);margin-top:10px}
+p.sub{color:var(--muted);margin:10px 0 20px;font-size:14.5px}
+.card{background:var(--paper);border:1px solid var(--hair);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 14px 30px -24px rgba(15,31,61,.4)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{display:block;font-size:14px;color:#555;margin-bottom:6px}
-input,select{width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:8px}
+input,select{width:100%;box-sizing:border-box;padding:10px;font-size:16px;border:1px solid #d6d0c0;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(--gold)}
 .m{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.m div{background:#f0f4ff;border-radius:10px;padding:14px}
-.m b{display:block;font-size:22px;color:#1a4fd8}.m span{font-size:13px;color:#555}
-.note{background:#eef7ff;border-radius:10px;padding:12px;font-size:14px;margin-top:12px;display:none}
-table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #eee;text-align:right}th:first-child,td:first-child{text-align:left}
-small{color:#888}
+.m div{background:linear-gradient(160deg,var(--navy2),var(--navy));border-radius:12px;padding:14px}
+.m b{display:block;font-size:22px;color:var(--gold2);font-family:"Noto Serif TC",serif}
+.m span{font-size:13px;color:rgba(255,255,255,.78)}
+.note{background:#fbf6e8;border:1px solid #efe2bd;border-radius:10px;padding:12px;font-size:14px;margin-top:12px;display:none;line-height:1.6}
+table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #eee5d2;text-align:right}th:first-child,td:first-child{text-align:left}
+th{color:var(--navy)}
+small{color:#888;display:block;margin-top:10px;line-height:1.6}
 .cta{display:grid;gap:10px;margin-top:14px}
-.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:10px;font-size:16px;font-weight:700;text-decoration:none;letter-spacing:.06em}
-.btn-tel{background:#0f1f3d;color:#e6c878}.btn-line{background:#06c755;color:#fff}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:12px;font-size:16px;font-weight:700;text-decoration:none;letter-spacing:.06em}
+.btn-tel{background:linear-gradient(150deg,var(--navy2),var(--navy));color:var(--gold2)}
+.btn-line{background:#06c755;color:#fff}
 footer{text-align:center;color:#888;font-size:12px;line-height:1.9;padding:8px 0 24px}
 footer a{color:#666}
+@media(min-width:640px){.cta{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.grid,.m{grid-template-columns:1fr}}
-</style></head><body><div class="wrap"><a href="./" style="display:inline-block;margin-bottom:10px;font-size:14px;color:#1d4ed8;text-decoration:none">← 回首頁</a>
+/* mobile fixed contact bar */
+body{padding-bottom:64px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;background:#0f1f3d;border-top:1px solid #b08a57}
+.dock a{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;font-size:15px;font-weight:700;letter-spacing:.1em;text-decoration:none}
+.dock .dock-tel{background:#0f1f3d;color:#f3eee6;border-right:1px solid rgba(176,138,87,.4)}
+.dock .dock-line{background:#06c755;color:#fff}
+.dock svg{width:18px;height:18px;flex:none}
+@media(min-width:960px){.dock{display:none}body{padding-bottom:0}}
+</style></head><body><div class="wrap"><a class="back" href="./">← 回首頁</a>
 <h1>房貸試算</h1><p class="sub">輸入房屋總價，算出貸款金額與每月應繳。</p>
 <div class="card"><div class="grid">
 <div><label>房屋總價（萬元）</label><input id="price" type="number" inputmode="decimal" min="0" placeholder="例如 1500"></div>
 <div><label>貸款成數（%）</label><input id="ratio" type="number" value="80"></div>
 <div><label>年利率（%）</label><input id="rate" type="number" step="0.01" value="2.8"></div>
 <div><label>貸款年限</label><select id="years"><option value="" selected>請選擇</option><option>20</option><option>30</option><option>40</option></select></div>
-<div><label>寬限期（年）</label><select id="grace"><option value="0">無</option><option>1</option><option>2</option><option>3</option><option>5</option></select></div>
+<div><label>寬限期（年）</label><select id="grace"><option value="0">無</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
 </div></div>
 <div class="card"><div class="m">
 <div><b id="loan"></b><span>貸款金額</span></div>
@@ -88,7 +105,7 @@ footer a{color:#666}
 <div class="card"><table><thead><tr><th>年限</th><th>每月應繳</th><th>總利息</th></tr></thead><tbody id="cmp"></tbody></table>
 <small>不含寬限期。實際利率、成數與寬限期依銀行核貸為準。</small></div>
 <div class="card"><b>想知道這個月付能買到什麼？</b>
-<p style="color:#666;margin:6px 0 0;font-size:14px">把試算結果告訴戴毅，幫您對照新竹、竹北目前的物件與銀行條件。</p>
+<p style="color:var(--muted);margin:6px 0 0;font-size:14px">把試算結果告訴戴毅，幫您對照新竹、竹北目前的物件與銀行條件。</p>
 <div class="cta">
 <a class="btn btn-tel" href="tel:0917505303">撥打電話 0917-505-303</a>
 <a class="btn btn-line" href="https://line.me/ti/p/~dnail06" target="_blank" rel="noopener">加 LINE（dnail06）</a>
@@ -122,4 +139,5 @@ document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',
 </script><script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js');});}
 </script>
+<div class="dock"><a class="dock-tel" href="tel:0917505303"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>撥打電話</a><a class="dock-line" href="https://line.me/ti/p/~dnail06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>加 LINE</a></div>
 </body></html>

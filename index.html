@@ -279,6 +279,21 @@ footer .copy{font-size:11px;margin-top:16px;color:rgba(243,238,230,.32)}
   .sec-head h2{font-size:36px}
   .tools .grid{max-width:900px;margin:0 auto}
 }
+
+/* buyer/seller dual entry */
+.paths{background:var(--champ);padding:34px 0 6px}
+.paths .grid2{display:grid;grid-template-columns:1fr;gap:14px;max-width:900px;margin:0 auto}
+@media(min-width:720px){.paths .grid2{grid-template-columns:1fr 1fr}}
+.path{display:block;border-radius:16px;padding:26px 24px;text-decoration:none;box-shadow:0 14px 30px -22px rgba(15,31,61,.55)}
+.path-buy{background:linear-gradient(155deg,#162c55,#0f1f3d);color:#f3eee6}
+.path-sell{background:#fbf8f1;border:1px solid #e3dac7;color:var(--ink)}
+.path .pk{font-size:12px;letter-spacing:.28em;color:#c9a45c;font-weight:700}
+.path h3{font-family:var(--serif);font-size:26px;letter-spacing:.08em;margin:6px 0 8px}
+.path p{font-size:14px;line-height:1.8;opacity:.85;margin:0 0 16px}
+.path .plinks{display:flex;flex-wrap:wrap;gap:10px}
+.path .plinks span{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(201,164,92,.65);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;color:#e6c878}
+.path-sell .plinks span{color:#a07c3f}
+@media(min-width:960px){.install{display:none!important}}
 </style>
 </head>
 <body>
@@ -335,6 +350,22 @@ footer .copy{font-size:11px;margin-top:16px;color:rgba(243,238,230,.32)}
         <a class="sell-link" href="about.html">想多認識我？<b>關於我</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
+  </section>
+
+
+  <section class="paths" aria-label="買房或賣房入口">
+    <div class="container"><div class="grid2">
+      <a class="path path-buy" href="listings.html">
+        <div class="pk">BUY</div><h3>我想買房</h3>
+        <p>先看新竹、竹北精選物件，再用買房能力試算抓預算，戴毅陪您慢慢比較。</p>
+        <div class="plinks"><span>瀏覽精選物件 →</span><span onclick="event.preventDefault();location.href='afford.html'">試算買房預算 →</span></div>
+      </a>
+      <a class="path path-sell" href="sell.html">
+        <div class="pk">SELL</div><h3>我想賣房</h3>
+        <p>先查實價登錄行情，再填寫免費估價，1 個工作天內回覆、不強迫委託。</p>
+        <div class="plinks"><span>免費賣屋估價 →</span><span onclick="event.preventDefault();location.href='realprice.html'">查實價行情 →</span></div>
+      </a>
+    </div></div>
   </section>
 
   <section class="tools" id="tools">
@@ -499,7 +530,7 @@ footer .copy{font-size:11px;margin-top:16px;color:rgba(243,238,230,.32)}
   window.addEventListener('beforeinstallprompt',function(e){
     e.preventDefault();
     deferred=e;
-    showBox();
+    if(isMobile)showBox();
   });
   window.addEventListener('appinstalled',function(){
     deferred=null;

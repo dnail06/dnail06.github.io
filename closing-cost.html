@@ -97,6 +97,17 @@ footer{text-align:center;color:#888;font-size:12px;line-height:1.9;padding:4px 0
 footer a{color:#666}
 @media(min-width:640px){.cta{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.grid,.m{grid-template-columns:1fr}.m .wide{grid-column:auto}}
+
+/* mobile fixed contact bar */
+body{padding-bottom:64px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;background:#0f1f3d;border-top:1px solid #b08a57}
+.dock a{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;font-size:15px;font-weight:700;letter-spacing:.1em;text-decoration:none}
+.dock .dock-tel{background:#0f1f3d;color:#f3eee6;border-right:1px solid rgba(176,138,87,.4)}
+.dock .dock-line{background:#06c755;color:#fff}
+.dock svg{width:18px;height:18px;flex:none}
+@media(min-width:960px){.dock{display:none}body{padding-bottom:0}}
+
+.advwrap{margin-bottom:16px}.advwrap>summary{cursor:pointer;background:#fff;border:1px solid #ece5d3;border-radius:14px;padding:16px 18px;font-weight:700;color:var(--navy);font-size:15px;list-style:none}.advwrap>summary::-webkit-details-marker{display:none}.advwrap>summary::before{content:"▸ ";color:var(--gold)}.advwrap[open]>summary::before{content:"▾ "}
 </style></head><body><header class="top"><div class="in"><a class="back" href="./">← 回首頁</a>
 <h1>成交費用試算</h1>
 <p class="sub">選擇物件所在地區、輸入成交總價，估算買方與賣方各自要繳的仲介費、代書費、契稅、土地增值稅與其他規費。</p>
@@ -134,6 +145,18 @@ footer a{color:#666}
 <p class="hint" style="margin:12px 0 0">仲介報酬買賣雙方合計依法不得超過成交價 6%，2%／4% 是常見約定，可自行改。</p>
 </div>
 
+<div class="card">
+<span class="estTag">依地區行情估算，實際以稅單與謄本為準</span>
+<div class="m">
+<div><b id="buyTotal"></b><span>買方應繳</span></div>
+<div><b id="sellTotal"></b><span>賣方應繳</span></div>
+<div class="wide"><b id="grandTotal"></b><span id="grandLabel">雙方合計</span></div>
+</div>
+<div class="used" id="pctLine"></div>
+</div>
+
+<details class="advwrap"><summary>進階調整（評定現值、代書費、書狀謄本、履約保證、貸款設定等細項）</summary>
+<p class="hint" style="margin:10px 0">一般客戶不用改這裡，預設值已依地區行情估列；手上有稅單、謄本或代書報價時再展開調整。</p>
 <div class="card">
 <h2>評定現值與公告現值</h2>
 <p class="hint" style="margin:0">依上方地區自動估列。手上有稅單或謄本的實際數字時，可展開下方欄位改填。</p>
@@ -191,16 +214,7 @@ footer a{color:#666}
 </div>
 </div>
 
-<div class="card">
-<span class="estTag">依地區行情估算，實際以稅單與謄本為準</span>
-<div class="m">
-<div><b id="buyTotal"></b><span>買方應繳</span></div>
-<div><b id="sellTotal"></b><span>賣方應繳</span></div>
-<div class="wide"><b id="grandTotal"></b><span id="grandLabel">雙方合計</span></div>
-</div>
-<div class="used" id="pctLine"></div>
-</div>
-
+</details>
 <div class="card">
 <h2>買方費用明細</h2>
 <table><thead><tr><th>項目</th><th class="desc">說明</th><th>金額</th></tr></thead><tbody id="buyRows"></tbody></table>
@@ -393,4 +407,5 @@ applyRegion();
 </script><script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js');});}
 </script>
+<div class="dock"><a class="dock-tel" href="tel:0917505303"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>撥打電話</a><a class="dock-line" href="https://line.me/ti/p/~dnail06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>加 LINE</a></div>
 </body></html>

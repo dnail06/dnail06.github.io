@@ -333,7 +333,8 @@ footer .legal span{display:block}
       '<div class="tagrow">'+tg+'</div><span class="dist">'+esc(area(x))+'</span></div>'+
       '<div class="bd"><div class="pr">'+wan(x.pr)+'</div>'+
       '<div class="nm">'+esc(x.n)+'</div>'+
-      '<div class="sp">'+x.r+' 房・建坪 '+n1(x.p)+' 坪・'+esc(x.t)+'</div>'+
+      '<div class="sp">'+x.r+' 房・建坪 '+n1(x.p)+' 坪・主建 '+n1(x.mb)+' 坪・'+esc(x.t)+'</div>'+
+      '<div class="sp">單價約 '+n1(unit(x))+' 萬／坪（以建坪計，含車位）</div>'+
       '<div class="ad">'+esc(x.a)+'</div></div></button>';
   }
 
@@ -365,13 +366,14 @@ footer .legal span{display:block}
         '<div><small>主建物</small><b>'+n1(x.mb)+' 坪</b></div>'+
         '<div><small>格局</small><b>'+x.r+' 房</b></div>'+
         '<div><small>類型</small><b>'+esc(x.t)+'</b></div>'+
+        '<div><small>主建占比</small><b>約 '+Math.round(x.mb/x.p*100)+'%</b></div>'+
       '</div>'+
       '<div class="cta">'+
         '<a class="btn btn-gold" href="tel:0917505303">聯絡戴毅看房・'+tel+'</a>'+
         '<a class="btn btn-line" id="dLine" href="https://line.me/ti/p/~dnail06" target="_blank" rel="noopener" data-msg="'+esc(msg)+'">LINE 詢問這間（dnail06）</a>'+
         '<a class="btn btn-out" href="'+esc('https://buy.yungching.com.tw/house/'+x.id)+'" target="_blank" rel="noopener">查看原物件頁面 ↗</a>'+
       '</div>'+
-      '<p class="fine">價格、坪數以現場及權狀為準，物件可能已成交或調價。點「LINE 詢問這間」會先複製物件資訊，貼給戴毅即可。</p></div><div class="sheet-foot"></div>';
+      '<p class="fine">建坪含公設與車位面積（若含車位），主建物為室內主要面積，兩者差距即公設與車位等面積；單價以建坪計算僅供參考。廳衛、樓層、屋齡與車位型式請向戴毅確認。價格、坪數以現場及權狀為準，物件可能已成交或調價。點「LINE 詢問這間」會先複製物件資訊，貼給戴毅即可。</p></div><div class="sheet-foot"></div>';
     lastFocus=document.activeElement;
     $('ov').classList.add('on'); document.body.classList.add('lock'); $('sheet').scrollTop=0;
     $('dx').focus();

@@ -168,6 +168,15 @@ footer .legal span{display:block}
   .card{padding:24px}
   .cta{grid-template-columns:1fr 1fr}
 }
+
+/* mobile fixed contact bar */
+body{padding-bottom:64px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;background:#0f1f3d;border-top:1px solid #b08a57}
+.dock a{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;font-size:15px;font-weight:700;letter-spacing:.1em;text-decoration:none}
+.dock .dock-tel{background:#0f1f3d;color:#f3eee6;border-right:1px solid rgba(176,138,87,.4)}
+.dock .dock-line{background:#06c755;color:#fff}
+.dock svg{width:18px;height:18px;flex:none}
+@media(min-width:960px){.dock{display:none}body{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -466,5 +475,6 @@ footer .legal span{display:block}
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js');});}
 </script>
+<div class="dock"><a class="dock-tel" href="tel:0917505303"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>撥打電話</a><a class="dock-line" href="https://line.me/ti/p/~dnail06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>加 LINE</a></div>
 </body>
 </html>

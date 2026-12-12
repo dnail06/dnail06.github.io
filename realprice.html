@@ -172,6 +172,15 @@ input[type=search]:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(
 .loading{padding:30px 0;text-align:center;color:var(--muted)}
 @media(max-width:360px){.f-grid{grid-template-columns:1fr}.f-grid .span2{grid-column:auto}.kpis{grid-template-columns:1fr 1fr}}
 @media(min-width:640px){.hero{padding:24px 0 48px}.hero h1{font-size:34px}.card{padding:24px}.cta{grid-template-columns:1fr 1fr 1fr}.kpis b{font-size:24px}}
+
+/* mobile fixed contact bar */
+body{padding-bottom:64px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;background:#0f1f3d;border-top:1px solid #b08a57}
+.dock a{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;font-size:15px;font-weight:700;letter-spacing:.1em;text-decoration:none}
+.dock .dock-tel{background:#0f1f3d;color:#f3eee6;border-right:1px solid rgba(176,138,87,.4)}
+.dock .dock-line{background:#06c755;color:#fff}
+.dock svg{width:18px;height:18px;flex:none}
+@media(min-width:960px){.dock{display:none}body{padding-bottom:0}}
 </style>
 </head>
 <body>
@@ -256,6 +265,7 @@ input[type=search]:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(
   <div class="card chart">
     <h2>單價走勢（每月中位數）</h2>
     <div id="chart"><div class="loading">載入中…</div></div>
+    <p class="hint" id="chartNote" style="margin:8px 0 0"></p>
     <div class="legend"><span><i></i>每月中位數單價（萬／坪）</span><span id="legDash"><i class="dash"></i>近月份仍陸續登記中</span></div>
   </div>
 
@@ -266,6 +276,7 @@ input[type=search]:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(
   </div>
 
   <div class="card" id="listCard">
+    <p class="hint" style="margin:0 0 10px">預售屋會顯示建案名稱；中古屋／成屋官方資料未提供建案／社區名稱，僅顯示路段。單價明顯偏離中位數的紀錄會加註提醒，僅供參考。</p>
     <div class="listhead">
       <h2>成交紀錄</h2>
       <select id="sort" aria-label="排序">
@@ -419,6 +430,8 @@ input[type=search]:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(
     });
     s+='</svg>';
     $('chart').innerHTML=s;
+    var small=pts.filter(function(p){return p.v!=null&&p.n<10});
+    $('chartNote').textContent=small.length?('提醒：'+small.map(function(p){return Math.floor(p.m/100)+'/'+(p.m%100)+' 僅 '+p.n+' 筆'}).join('、')+'，樣本較少，該月走勢僅供參考；近月份仍陸續登記中，數字還會變動。'):'';
     $('legDash').style.display=incomplete?'':'none';
     lastF=F;
   }
@@ -447,13 +460,15 @@ input[type=search]:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(
   function drawList(){
     var pages=Math.max(1,Math.ceil(LF.length/PER));
     var part=LF.slice(page*PER,page*PER+PER);
+    var medU=LF.length?median(LF.map(function(r){return r[9]})):0;
     $('list').innerHTML=part.length?part.map(function(r){
       var dd=D.d[r[0]], area=dd[1]===UNA?dd[0]:(dd[0]==='新竹市'?'新竹市'+dd[1]:dd[1]);
       var fl=r[4]?(r[4]==='全棟'?'全棟':r[4]+'樓')+(r[5]?'／'+r[5]+'樓':''):'';
       var park=r[10]===1?'車位 '+n1(r[11])+' 萬':(r[10]===2?'含車位（未分離）':'無車位');
       var pj=kind==='b'&&D.n[r[13]]?'<div class="pj">'+esc(D.n[r[13]])+'</div>':'';
+      var anom=(medU&&(r[9]<medU*0.5||r[9]>medU*1.8))?'<span class="chip" style="background:#fdf0e6;color:#9a5b13">單價偏離中位數，僅供參考</span>':'';
       return '<div class="tx"><div class="top"><div>'+pj+'<div class="ad">'+esc(area+' '+r[2])+'</div></div><div class="up"><b>'+n1(r[9])+'</b><span>萬／坪</span></div></div>'+
-        '<div class="meta"><span class="chip">'+TN[r[3]]+'</span>'+(fl?'<span><em>樓層</em> '+fl+'</span>':'')+'<span><em>建坪</em> '+n1(r[6])+' 坪</span>'+(kind==='a'?'<span><em>屋齡</em> '+(r[7]==null?'—':n1(r[7])+' 年')+'</span>':'')+(r[12]?'<span>'+r[12]+' 房</span>':'')+'</div>'+
+        '<div class="meta"><span class="chip">'+TN[r[3]]+'</span>'+anom+(fl?'<span><em>樓層</em> '+fl+'</span>':'')+'<span><em>建坪</em> '+n1(r[6])+' 坪</span>'+(kind==='a'?'<span><em>屋齡</em> '+(r[7]==null?'—':n1(r[7])+' 年')+'</span>':'')+(r[12]?'<span>'+r[12]+' 房</span>':'')+'</div>'+
         '<div class="bot"><span>'+fmtD(r[1])+'・'+park+'</span><b>'+wanT(r[8])+'</b></div></div>';
     }).join(''):'<div class="hint">沒有符合條件的成交紀錄。</div>';
     $('pinfo').textContent=LF.length?('第 '+(page+1)+' / '+pages+' 頁，共 '+LF.length.toLocaleString('zh-TW')+' 筆'):'';
@@ -497,5 +512,6 @@ input[type=search]:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js');});}
 </script>
+<div class="dock"><a class="dock-tel" href="tel:0917505303"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>撥打電話</a><a class="dock-line" href="https://line.me/ti/p/~dnail06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>加 LINE</a></div>
 </body>
 </html>
