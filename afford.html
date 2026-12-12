@@ -137,6 +137,8 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .warnbox{display:none;background:var(--badbg);color:var(--bad);border-radius:10px;padding:12px 14px;font-size:14px;margin-bottom:12px;line-height:1.6}
 .warnbox.show{display:block}
 
+.loanline{margin-top:10px;font-size:14px;color:rgba(255,255,255,.8);line-height:1.7}
+.loanline b{color:var(--gold2)}
 .cta{display:grid;gap:10px;margin-top:4px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:14px;font-size:16px;font-weight:700;letter-spacing:.06em;transition:transform .15s}
 .btn svg{width:18px;height:18px;flex:none}
@@ -161,7 +163,7 @@ footer .legal span{display:block}
   .hero{padding:24px 0 48px}
   .hero h1{font-size:34px}
   .card{padding:24px}
-  .cta{grid-template-columns:1fr 1fr 1fr}
+  .cta{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -246,12 +248,13 @@ footer .legal span{display:block}
     </div>
     <p class="explain" id="explain"></p>
     <div class="payline">以此總價估算，<span id="payLabel">每月房貸約</span> <strong id="sugPay"></strong><br><span id="ratioLine"></span></div>
+    <div class="loanline" id="loanLine"></div>
     <div class="note" id="graceNote" style="display:none"></div>
     <div class="stats">
       <div><b id="affordPay"></b><span>每月可負擔房貸</span></div>
-      <div><b id="maxLoan"></b><span>最高可貸款金額</span></div>
-      <div id="boxIncome"><b id="priceIncome"></b><span>收入可負擔總價（貸款＋自備款）</span></div>
-      <div id="boxDown"><b id="priceDown"></b><span>依自備款可買總價</span></div>
+      <div><b id="maxLoan"></b><span>收入可負擔的最高貸款</span></div>
+      <div id="boxIncome"><b id="priceIncome"></b><span>收入可負擔總價上限（最高貸款＋自備款）</span></div>
+      <div id="boxDown"><b id="priceDown"></b><span>自備款可負擔總價上限（依貸款成數）</span></div>
     </div>
     <div class="downbox">
       <h3>購買此總價，建議準備的自備款</h3>
@@ -267,16 +270,18 @@ footer .legal span{display:block}
   <div class="card">
     <p class="disclaimer">以本息平均攤還計算。試算結果僅供參考，實際貸款條件以銀行核貸為準。購屋雜費為粗估，實際費用請再以成交費用試算或地政士報價為準。</p>
     <div class="cta" style="margin-top:16px">
+      <a class="btn btn-navy" id="budgetLink" href="listings.html">看這個預算內的物件</a>
       <a class="btn btn-navy" href="loan.html">前往房貸試算</a>
       <a class="btn btn-gold" href="tel:0917505303">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
         免費諮詢
       </a>
-      <a class="btn btn-line" href="https://line.me/ti/p/~dnail06" target="_blank" rel="noopener">
+      <a class="btn btn-line" id="lineBtn" href="https://line.me/ti/p/~dnail06" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>
         加 LINE
       </a>
     </div>
+    <p class="hint" id="lineHint" style="margin-top:10px">點「加 LINE」會先複製您的試算結果，到 LINE 貼給戴毅即可，不用自己重打。</p>
   </div>
 </div>
 
@@ -285,6 +290,7 @@ footer .legal span{display:block}
     <div class="fname">戴毅</div>
     <div class="fco">永義房屋 竹科展益加盟店</div>
     <p class="legal">
+      <span>店址：新竹市東區立鵬路103號（<a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E7%AB%B9%E5%B8%82%E6%9D%B1%E5%8D%80%E7%AB%8B%E9%8C%AC%E8%B7%AF103%E8%99%9F" target="_blank" rel="noopener" style="text-decoration:underline">Google 地圖</a>）</span>
       <span>經紀業特許字號：府地價字第1140175778號</span>
       <span>營業員：戴 毅 (114)登字第486520號</span>
       <span>經紀人：黃勤雯 (106)中市經紀字第01777號</span>
@@ -405,6 +411,12 @@ footer .legal span{display:block}
       safeTag.textContent=capBand==='ok'?'安全':(capBand==='warn'?'吃緊':'超過');
     }
 
+    var actualPct=suggested>0?loanUsed/suggested*100:0;
+    $('loanLine').innerHTML=suggested>0?('實際貸款約 <b>'+wan(loanUsed)+'</b>，約占總價 <b>'+actualPct.toFixed(0)+'%</b>（您設定的貸款成數上限為 '+(ltv*100).toFixed(0)+'%'+(actualPct<ltv*100-0.5?'，因收入可負擔額度較低，實際成數低於上限':'')+'）。'):'';
+    var bl=$('budgetLink');
+    if(suggested>0){var cap=Math.floor(suggested/10000);bl.href='listings.html?max='+cap;bl.textContent='看 '+cap.toLocaleString('zh-TW')+' 萬以內的物件';}
+    else{bl.href='listings.html';bl.textContent='看這個預算內的物件';}
+    lastResult={suggested:suggested,loanUsed:loanUsed,actualPct:actualPct,sugPay:sugPay,down:down,need:need,grace:grace,gracePay:gracePay};
     $('sugPay').textContent=money(sugPay);
     $('payLabel').textContent=grace>0?'寬限期後每月房貸約':'每月房貸約';
     var ratioTxt='約占月收入 '+(actualRatio*100).toFixed(0)+'%';
@@ -429,6 +441,13 @@ footer .legal span{display:block}
     }
   }
 
+  var lastResult=null;
+  $('lineBtn').addEventListener('click',function(){
+    if(!lastResult||lastResult.suggested<=0)return;
+    var r=lastResult;
+    var msg='您好，我用網站試算買房能力：建議可購屋總價約 '+wan(r.suggested)+'，實際貸款約 '+wan(r.loanUsed)+'（約占總價 '+r.actualPct.toFixed(0)+'%），每月房貸約 '+money(r.sugPay)+(r.grace>0?'（寬限期 '+r.grace+' 年內每月約 '+money(r.gracePay)+'）':'')+'，自備款約 '+wan(r.down)+'（含雜費建議準備約 '+wan(r.need)+'）。想請您幫我看這個預算內的物件。';
+    try{navigator.clipboard.writeText(msg).then(function(){$('lineHint').textContent='已複製試算結果，到 LINE 貼給戴毅即可。'},function(){})}catch(err){}
+  });
   document.querySelectorAll('input,select').forEach(function(e){
     e.addEventListener('input',calc);
     e.addEventListener('change',calc);

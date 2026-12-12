@@ -181,6 +181,7 @@ input[type=search]:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(
     <a class="back" href="./">← 回首頁</a>
     <h1>新竹房市實價登錄</h1>
     <p class="lead">新竹縣市最新成交行情，看各區單價、價格走勢與近期成交紀錄。</p>
+    <p class="lead" id="srcTop" style="margin-top:6px;font-size:13px;color:rgba(255,255,255,.85)">資料來源：內政部不動產交易實價查詢服務網（政府發布日載入中…）</p>
   </div>
 </header>
 
@@ -307,6 +308,7 @@ input[type=search]:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(
     <div class="fname">戴毅</div>
     <div class="fco">永義房屋 竹科展益加盟店</div>
     <p class="legal">
+      <span>店址：新竹市東區立鵬路103號（<a href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E7%AB%B9%E5%B8%82%E6%9D%B1%E5%8D%80%E7%AB%8B%E9%8C%AC%E8%B7%AF103%E8%99%9F" target="_blank" rel="noopener" style="text-decoration:underline">Google 地圖</a>）</span>
       <span>經紀業特許字號：府地價字第1140175778號</span>
       <span>營業員：戴 毅 (114)登字第486520號</span>
       <span>經紀人：黃勤雯 (106)中市經紀字第01777號</span>
@@ -460,6 +462,7 @@ input[type=search]:focus{outline:2px solid rgba(201,162,75,.5);border-color:var(
 
   function source(){
     var M=D.meta, sp=kind==='a'?M.spanA:M.spanB;
+    $('srcTop').textContent='資料來源：內政部不動產交易實價查詢服務網｜政府發布日 '+M.published+'｜資料更新 '+M.updated;
     var st=M.stats;
     $('src').innerHTML='<b>資料來源：</b>內政部不動產交易實價查詢服務網（'+M.seasons.slice().reverse().map(function(s){var q=s.split('S');return q[0]+'年第'+q[1]+'季'}).join('、')+'開放資料，政府發布日 '+M.published+'），資料期間 '+fmtD(sp[0])+'–'+fmtD(sp[1])+'（交易日期），更新日期 '+M.updated+'。'+
       '<ul><li>中古屋／成屋為登記日期 '+M.reg+' 的買賣案件；預售屋為同期申報的預售屋買賣，兩者分開統計。</li>'+
