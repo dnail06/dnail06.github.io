@@ -211,6 +211,19 @@ section{padding:64px 0}
 .tool-list .go{color:#c9a45c}
 .tool-list .ic{color:#c9a45c}
 
+
+/* familiar communities */
+.comm{background:var(--paper);border-bottom:1px solid var(--hair)}
+.comm .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (min-width:980px){.comm .cgrid{grid-template-columns:repeat(5,1fr)}}
+.ccard{display:flex;flex-direction:column;background:#fbf8f1;border:1px solid #e3dac7;border-radius:14px;overflow:hidden;box-shadow:0 10px 24px -20px rgba(15,31,61,.45);transition:transform .18s}
+.ccard:hover{transform:translateY(-3px)}
+.ccard img{width:100%;height:110px;object-fit:cover;display:block}
+.ccard .nophoto{height:110px;display:grid;place-items:center;background:#14120e;color:#c9a45c;font-family:var(--serif);font-size:20px;letter-spacing:.1em}
+.ccard .cb{padding:14px 16px}
+.ccard h3{font-family:var(--serif);font-size:17px;color:var(--ink);letter-spacing:.05em}
+.ccard span{font-size:12.5px;color:#a07c3f;font-weight:700}
+
 /* contact */
 .contact{background:var(--champ)}
 .card{max-width:840px;margin:0 auto;border-radius:0;overflow:hidden;display:grid;background:var(--paper);color:var(--ink);border:1px solid var(--hair);box-shadow:none}
@@ -428,6 +441,23 @@ footer .copy{font-size:11px;margin-top:16px;color:rgba(243,238,230,.32)}
       <div class="install" id="installBox" hidden>
         <button type="button" class="install-btn" id="installBtn">📲 加到手機桌面</button>
         <p>加到桌面之後，一點就能打開試算與估價。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="comm" id="communities">
+    <div class="container">
+      <div class="sec-head">
+        <div class="en">COMMUNITIES</div>
+        <h2>熟悉的社區</h2>
+        <p>點一下社區，先看介紹、照片與近期行情。</p>
+      </div>
+      <div class="cgrid">
+        <a class="ccard" href="communities.html#yage-jingjie"><div class="nophoto">亞哥靜界</div><div class="cb"><h3>亞哥靜界</h3><span>看社區介紹 →</span></div></a>
+        <a class="ccard" href="communities.html#meilihua-xintokyo"><img src="images/communities/meilihua-xintokyo/1.webp" alt="美麗華新東京" loading="lazy"><div class="cb"><h3>美麗華新東京</h3><span>看社區介紹 →</span></div></a>
+        <a class="ccard" href="communities.html#qest"><img src="images/communities/qest/1.webp" alt="親家 Q-est" loading="lazy"><div class="cb"><h3>親家 Q-est</h3><span>看社區介紹 →</span></div></a>
+        <a class="ccard" href="communities.html#dongfang-mingzhu"><img src="images/communities/dongfang-mingzhu/1.webp" alt="東方明珠" loading="lazy"><div class="cb"><h3>東方明珠</h3><span>看社區介紹 →</span></div></a>
+        <a class="ccard" href="communities.html#mengxiangshi"><img src="images/communities/mengxiangshi/1.webp" alt="夢想市" loading="lazy"><div class="cb"><h3>夢想市</h3><span>看社區介紹 →</span></div></a>
       </div>
     </div>
   </section>
