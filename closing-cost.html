@@ -108,6 +108,16 @@ body{padding-bottom:64px}
 @media(min-width:960px){.dock{display:none}body{padding-bottom:0}}
 
 .advwrap{margin-bottom:16px}.advwrap>summary{cursor:pointer;background:#fff;border:1px solid #ece5d3;border-radius:14px;padding:16px 18px;font-weight:700;color:var(--navy);font-size:15px;list-style:none}.advwrap>summary::-webkit-details-marker{display:none}.advwrap>summary::before{content:"▸ ";color:var(--gold)}.advwrap[open]>summary::before{content:"▾ "}
+
+/* 試算選項：下拉選單改成按鈕組（原 <select> 保留但隱藏，作為計算用的值） */
+select.seg-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg-btn{appearance:none;-webkit-appearance:none;font-family:inherit;font-size:15px;font-weight:600;line-height:1.2;min-height:44px;padding:8px 14px;border:1px solid #d6c9ab;border-radius:999px;background:#fff;color:var(--navy,#0f1f3d);cursor:pointer;flex:0 1 auto;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.seg-btn:hover{border-color:var(--gold,#c9a24b);background:#fbf6e8}
+.seg-btn.on{background:linear-gradient(150deg,#162c55,#0f1f3d);border-color:#0f1f3d;color:#e6c878;box-shadow:0 6px 14px -8px rgba(15,31,61,.6)}
+.seg-btn:focus-visible{outline:2px solid var(--gold,#c9a24b);outline-offset:2px}
+.seg-wrap .seg-btn{flex:0 1 auto}
+.seg-wide{grid-column:1/-1}
 </style></head><body><header class="top"><div class="in"><a class="back" href="./">← 回首頁</a>
 <h1>成交費用試算</h1>
 <p class="sub">選擇物件所在地區、輸入成交總價，估算買方與賣方各自要繳的仲介費、代書費、契稅、土地增值稅與其他規費。</p>
@@ -120,7 +130,7 @@ body{padding-bottom:64px}
 <div><label for="city">縣市</label><select id="city"></select></div>
 <div><label for="dist">鄉鎮市區</label><select id="dist"></select></div>
 <div><label for="lvUse">土地增值稅稅率</label><select id="lvUse"><option value="self" selected>自用住宅用地（10%）</option><option value="gen">一般用地（20%～40%）</option></select></div>
-<div><label for="holdYrs">賣方持有年限</label><select id="holdYrs"><option value="2">2 年以內</option><option value="3">約 3 年</option><option value="5" selected>約 5 年</option><option value="8">約 8 年</option><option value="10">約 10 年</option><option value="15">約 15 年</option><option value="20">約 20 年</option><option value="25">約 25 年</option><option value="30">約 30 年</option><option value="40">40 年以上</option></select></div>
+<div class="seg-wide"><label for="holdYrs">賣方持有年限</label><select id="holdYrs"><option value="2">2 年以內</option><option value="3">約 3 年</option><option value="5" selected>約 5 年</option><option value="8">約 8 年</option><option value="10">約 10 年</option><option value="15">約 15 年</option><option value="20">約 20 年</option><option value="25">約 25 年</option><option value="30">約 30 年</option><option value="40">40 年以上</option></select></div>
 </div>
 <div class="region" id="regionLine"></div>
 <details><summary>估算說明</summary><div class="body">
@@ -408,4 +418,34 @@ applyRegion();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js');});}
 </script>
 <div class="dock"><a class="dock-tel" href="tel:0917505303"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>撥打電話</a><a class="dock-line" href="https://line.me/ti/p/~dnail06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6C21.3 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg>加 LINE</a></div>
+
+<script>
+/* 試算選項按鈕組：依原 <select> 的選項產生按鈕，點選後寫回 select 並觸發原本的 input/change 計算 */
+(function(){
+  var IDS=["lvUse", "holdYrs"];
+  IDS.forEach(function(id){
+    var sel=document.getElementById(id); if(!sel||sel.dataset.seg) return; sel.dataset.seg='1';
+    sel.classList.add('seg-native'); sel.setAttribute('tabindex','-1'); sel.setAttribute('aria-hidden','true');
+    var lab=document.querySelector('label[for="'+id+'"]');
+    var g=document.createElement('div'); g.className='seg'+(sel.options.length>6?' seg-wrap':''); g.setAttribute('role','radiogroup');
+    if(lab){ if(!lab.id) lab.id=id+'Label'; g.setAttribute('aria-labelledby',lab.id); lab.addEventListener('click',function(e){e.preventDefault();var c=g.querySelector('.on')||g.firstChild; if(c) c.focus();}); }
+    else { var p=sel.parentNode.querySelector('label'); if(p){ if(!p.id) p.id=id+'Label'; g.setAttribute('aria-labelledby',p.id);} }
+    [].forEach.call(sel.options,function(o){
+      if(o.value===''&&/請選擇/.test(o.textContent)) return;
+      var b=document.createElement('button'); b.type='button'; b.className='seg-btn'; b.setAttribute('role','radio'); b.dataset.value=o.value;
+      var t=o.textContent.trim(); if(/^\d+$/.test(t)) t=t+' 年'; b.textContent=t;
+      b.addEventListener('click',function(){
+        if(sel.value!==o.value){ sel.value=o.value; sel.dispatchEvent(new Event('input',{bubbles:true})); sel.dispatchEvent(new Event('change',{bubbles:true})); }
+        sync();
+      });
+      g.appendChild(b);
+    });
+    function sync(){ var any=false; [].forEach.call(g.children,function(b){ var on=b.dataset.value===sel.value; if(on) any=true; b.classList.toggle('on',on); b.setAttribute('aria-checked',on?'true':'false'); b.tabIndex=on?0:-1; }); if(!any&&g.firstChild) g.firstChild.tabIndex=0; }
+    g.addEventListener('keydown',function(e){ var k=e.key; if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].indexOf(k)<0) return; e.preventDefault(); var bs=[].slice.call(g.children), i=bs.indexOf(document.activeElement); var n=(k==='ArrowRight'||k==='ArrowDown')?(i+1)%bs.length:(i-1+bs.length)%bs.length; bs[n].focus(); bs[n].click(); });
+    sel.addEventListener('change',sync);
+    sel.parentNode.insertBefore(g, sel.nextSibling);
+    sync();
+  });
+})();
+</script>
 </body></html>
