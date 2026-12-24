@@ -392,7 +392,7 @@ footer .copy{font-size:11px;margin-top:16px;color:rgba(243,238,230,.32)}
         <a class="tool tool-list" href="listings.html">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
           <div>
-            <h3>新竹竹北 精選物件</h3><span class="badge">資料更新：2026/11/24</span>
+            <h3>新竹竹北 精選物件</h3><span class="badge" id="listings-updated-badge">資料更新：2026/12/20</span>
             <p>公司主推的新竹市、竹北市待售房屋，可依區域、總價、房數篩選，直接聯絡戴毅看房。</p>
             <span class="go">瀏覽物件 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
@@ -581,6 +581,14 @@ footer .copy{font-size:11px;margin-top:16px;color:rgba(243,238,230,.32)}
   ok.addEventListener('click',closeGuide);
   guide.addEventListener('click',function(e){if(e.target===guide)closeGuide();});
 })();
+</script>
+<script>
+fetch('data/listings.json').then(function(r){return r.json()}).then(function(d){
+  if(d && d.updated){
+    var el=document.getElementById('listings-updated-badge');
+    if(el) el.textContent='資料更新：'+String(d.updated).slice(0,10);
+  }
+}).catch(function(){});
 </script>
 </body>
 </html>
